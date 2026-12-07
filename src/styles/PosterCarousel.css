@@ -1,0 +1,55 @@
+.poster-stage.poster-marquee {
+  display: block;
+  overflow: hidden;
+}
+.poster-marquee .poster-group > video.poster-card {
+  --card-width: clamp(220px, 50vw, 380px);
+
+  flex: 0 0 var(--card-width);
+  width: var(--card-width);
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 3 / 5;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.poster-track {
+  --card-gap: 16px;
+  display: flex;
+  width: max-content;
+  min-width: 200%;
+  animation: poster-scroll 18s linear infinite;
+}
+
+.poster-group {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--card-gap);
+  padding-inline: calc(var(--card-gap) / 2);
+}
+
+.poster-group > .poster-card {
+  flex: 0 0 auto;
+}
+
+@keyframes poster-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster-track {
+    animation: none;
+  }
+
+  .poster-stage.poster-marquee {
+    overflow-x: auto;
+  }
+}

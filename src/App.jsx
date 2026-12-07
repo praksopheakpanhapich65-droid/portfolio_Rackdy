@@ -5,6 +5,7 @@ import AboutSection from './components/AboutSection';
 import ExperienceSection from './components/ExperienceSection';
 import SkillsSection from './components/SkillsSection';
 import ContactFooter from './components/ContactFooter';
+import PosterCarousel from './components/PosterCarousel';
 
 export default function App() {
   return (
@@ -16,9 +17,10 @@ export default function App() {
       <main id="main-content">
         <Hero3D />
         <AboutSection />
+        <PosterCarousel />
         <ExperienceSection />
         <SkillsSection />
-      </main>
+            </main>
       <ContactFooter />
     </div>
   );
