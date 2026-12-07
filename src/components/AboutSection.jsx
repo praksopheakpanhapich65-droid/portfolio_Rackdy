@@ -1,9 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { PROFILE } from '../data/profile';
 import { useInView } from '../hooks/useInView';
-import RackdyCV from './RackdyCV';
 
-const CV_URL = '/images/CV/Sy_Rackdy_CV.pdf';
 
 export default function AboutSection() {
   const [sectionRef, isVisible] = useInView();
