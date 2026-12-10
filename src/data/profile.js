@@ -25,7 +25,11 @@ export const PROFILE = {
       label: 'Months of experience',
       icon: 'briefcase',
     },
-    
+    {
+      value: '98K',
+      label: 'Highest video views',
+      icon: 'eye',
+    },
     {
       value: '02',
       label: 'Social platforms',

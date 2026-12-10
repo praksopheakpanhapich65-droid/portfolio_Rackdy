@@ -280,9 +280,9 @@ export default function Hero3D({ onOpenCv }) {
             </div>
           </div>
         </div>
-
+        {/* Hiddle This Section */}
         {/* Bottom Hero 3-Stat Bar matching design mockup */}
-        <div className="hero-stats-bar anim-hero-fade" style={{ '--delay': '440ms' }}>
+        {/* <div className="hero-stats-bar anim-hero-fade" style={{ '--delay': '440ms' }}>
           {PROFILE.heroStats.map((stat) => (
             <Tilt3DCard
               key={stat.label}
@@ -302,7 +302,7 @@ export default function Hero3D({ onOpenCv }) {
               </div>
             </Tilt3DCard>
           ))}
-        </div>
+        </div> */}
       </div>
     </section>
   );
