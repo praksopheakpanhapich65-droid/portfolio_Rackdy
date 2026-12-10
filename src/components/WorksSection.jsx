@@ -32,10 +32,10 @@ export default function WorksSection() {
       <div className="container">
         <div className="works-header-bar reveal-item" style={{ '--delay': '0ms' }}>
           <div className="heading-with-doodle">
-            <h2 id="works-heading" className="section-display-title">
+            {/* <h2 id="works-heading" className="section-display-title">
               SELECTED WORKS
-            </h2>
-            <svg className="cobalt-underline-svg" viewBox="0 0 260 18" fill="none" aria-hidden="true">
+            </h2> */}
+            {/* <svg className="cobalt-underline-svg" viewBox="0 0 260 18" fill="none" aria-hidden="true">
               <path
                 d="M4 11 C 74 4, 178 4, 254 10"
                 pathLength="100"
@@ -44,10 +44,10 @@ export default function WorksSection() {
                 strokeLinecap="round"
                 className="underline-draw-path"
               />
-            </svg>
+            </svg> */}
           </div>
 
-          <div className="works-filter-group" role="tablist" aria-label="Filter selected works">
+          {/* <div className="works-filter-group" role="tablist" aria-label="Filter selected works">
             {PROFILE.workFilters.map((filter) => (
               <button
                 key={filter}
@@ -60,11 +60,11 @@ export default function WorksSection() {
                 {filter}
               </button>
             ))}
-          </div>
+          </div> */}
         </div>
 
         {/* 6-Card 3D Interactive Picture Grid */}
-        <div className="works-grid">
+        {/* <div className="works-grid">
           {filteredWorks.map((work, idx) => (
             <div
               key={work.id}
@@ -132,7 +132,7 @@ export default function WorksSection() {
               </Tilt3DCard>
             </div>
           ))}
-        </div>
+        </div> */}
 
         {/* Continuous Video Reels Marquee */}
         <div className="reel-strip-wrap reveal-item" style={{ '--delay': '260ms' }}>

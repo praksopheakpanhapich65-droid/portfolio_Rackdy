@@ -122,7 +122,7 @@ export default function SkillsSection() {
               className="reveal-item"
               style={{ '--delay': `${240 + idx * 80}ms` }}
             >
-              <Tilt3DCard
+              {/* <Tilt3DCard
                 className={`workflow-card ${card.isChecklist ? 'workflow-card--checklist' : ''}`}
                 maxTilt={7}
                 liftPx={6}
@@ -153,7 +153,7 @@ export default function SkillsSection() {
                   <h4 className="workflow-title">{card.title}</h4>
                   <p className="workflow-sub">{card.subtitle}</p>
                 </div>
-              </Tilt3DCard>
+              </Tilt3DCard> */}
             </div>
           ))}
         </div>
