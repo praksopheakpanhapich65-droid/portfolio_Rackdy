@@ -59,16 +59,6 @@ function SkillIcon({ type }) {
 export default function SkillsSection() {
   const [sectionRef, isVisible] = useInView();
 
-  const handleVideoHover = (e, play) => {
-    const vid = e.currentTarget.querySelector('video');
-    if (!vid) return;
-    if (play) {
-      vid.play().catch(() => {});
-    } else {
-      vid.pause();
-    }
-  };
-
   return (
     <section
       id="skills"
@@ -124,17 +114,19 @@ export default function SkillsSection() {
           ))}
         </div>
 
-        {/* 3-Card Production Workflow Strip matching mockup bottom strip */}
+        {/* 3-Card Production Workflow Strip with clean pictures */}
         <div className="workflow-strip-grid">
           {PROFILE.workflowCards.map((card, idx) => (
             <div
               key={card.title}
               className="reveal-item"
               style={{ '--delay': `${240 + idx * 80}ms` }}
-              onMouseEnter={(e) => handleVideoHover(e, true)}
-              onMouseLeave={(e) => handleVideoHover(e, false)}
             >
-              <Tilt3DCard className="workflow-card" maxTilt={7} liftPx={6}>
+              <Tilt3DCard
+                className={`workflow-card ${card.isChecklist ? 'workflow-card--checklist' : ''}`}
+                maxTilt={7}
+                liftPx={6}
+              >
                 {card.isChecklist ? (
                   <div className="workflow-checklist-mock">
                     <p className="checklist-head">Content Plan</p>
@@ -147,16 +139,16 @@ export default function SkillsSection() {
                     </ul>
                   </div>
                 ) : (
-                  <video
-                    className="workflow-video"
-                    src={card.videoSrc}
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                  />
+                  <div className="workflow-media-wrap">
+                    <img
+                      className="workflow-img"
+                      src={card.imageSrc}
+                      alt={card.imageAlt || card.title}
+                      loading="lazy"
+                    />
+                  </div>
                 )}
-                <div className="workflow-card-overlay">
+                <div className="workflow-card-footer">
                   <span className="workflow-tag">{card.tag}</span>
                   <h4 className="workflow-title">{card.title}</h4>
                   <p className="workflow-sub">{card.subtitle}</p>

@@ -81,10 +81,10 @@ export default function AchievementsSection() {
       <div className="container">
         <div className="section-header-row reveal-item" style={{ '--delay': '0ms' }}>
           <div className="heading-with-doodle">
-            <h2 id="achievements-heading" className="section-display-title">
+            {/* <h2 id="achievements-heading" className="section-display-title">
               ACHIEVEMENTS
-            </h2>
-            <svg className="cobalt-underline-svg" viewBox="0 0 220 18" fill="none" aria-hidden="true">
+            </h2> */}
+            {/* <svg className="cobalt-underline-svg" viewBox="0 0 220 18" fill="none" aria-hidden="true">
               <path
                 d="M4 11 C 68 4, 154 4, 214 10"
                 pathLength="100"
@@ -93,17 +93,17 @@ export default function AchievementsSection() {
                 strokeLinecap="round"
                 className="underline-draw-path"
               />
-            </svg>
+            </svg> */}
           </div>
-          <svg className="doodle-sparks" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          {/* <svg className="doodle-sparks" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <path d="M18 28 L8 16" stroke="#1B4DFF" strokeWidth="3" strokeLinecap="round" />
             <path d="M34 20 L34 6" stroke="#1B4DFF" strokeWidth="3" strokeLinecap="round" />
             <path d="M48 28 L58 18" stroke="#1B4DFF" strokeWidth="3" strokeLinecap="round" />
-          </svg>
+          </svg> */}
         </div>
 
         <div className="achievements-grid">
-          {PROFILE.achievements.map((item, idx) => (
+          {/* {PROFILE.achievements.map((item, idx) => (
             <div key={item.label} className="reveal-item" style={{ '--delay': `${80 + idx * 80}ms` }}>
               <Tilt3DCard className="achievement-card" maxTilt={8} liftPx={7}>
                 <div className="achievement-top">
@@ -117,7 +117,7 @@ export default function AchievementsSection() {
                 <p className="achievement-label">{item.label}</p>
               </Tilt3DCard>
             </div>
-          ))}
+          ))} */}
         </div>
 
         {/* Content Planning Example + Tilted 3D Storyboard Card */}

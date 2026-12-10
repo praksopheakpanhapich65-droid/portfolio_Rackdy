@@ -22,16 +22,6 @@ export default function WorksSection() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [selectedWork]);
 
-  const handleVideoHover = (e, shouldPlay) => {
-    const videoEl = e.currentTarget.querySelector('video');
-    if (!videoEl) return;
-    if (shouldPlay) {
-      videoEl.play().catch(() => {});
-    } else {
-      videoEl.pause();
-    }
-  };
-
   return (
     <section
       id="work"
@@ -73,15 +63,13 @@ export default function WorksSection() {
           </div>
         </div>
 
-        {/* 6-Card 3D Interactive Grid */}
+        {/* 6-Card 3D Interactive Picture Grid */}
         <div className="works-grid">
           {filteredWorks.map((work, idx) => (
             <div
               key={work.id}
               className="reveal-item"
               style={{ '--delay': `${75 + idx * 75}ms` }}
-              onMouseEnter={(e) => handleVideoHover(e, true)}
-              onMouseLeave={(e) => handleVideoHover(e, false)}
             >
               <Tilt3DCard
                 className={`work-card work-card--${work.accent}`}
@@ -98,7 +86,9 @@ export default function WorksSection() {
                   }
                 }}
               >
-                <div className="work-thumb-wrap">
+                <div
+                  className={`work-thumb-wrap ${work.isCutoutPortrait ? 'work-thumb-wrap--portrait' : ''}`}
+                >
                   {work.isCalendarPreview ? (
                     <div className="work-calendar-mock" aria-hidden="true">
                       <div className="work-cal-head">
@@ -116,18 +106,16 @@ export default function WorksSection() {
                       </div>
                     </div>
                   ) : (
-                    <video
-                      className="work-video-thumb"
-                      src={work.videoSrc}
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
+                    <img
+                      className={`work-img-thumb ${work.isCutoutPortrait ? 'work-img-thumb--cutout' : ''}`}
+                      src={work.imageSrc}
+                      alt={work.imageAlt || work.title}
+                      loading="lazy"
                     />
                   )}
 
                   <span className="work-badge-pill">
-                    {work.badge === '98K' ? '▶ 98K' : work.badge}
+                    {work.badge === '98K' ? '★ 98K Views' : work.badge}
                   </span>
                   <span className="work-open-hint" aria-hidden="true">
                     Preview ↗
@@ -146,11 +134,11 @@ export default function WorksSection() {
           ))}
         </div>
 
-        {/* Continuous Motion Reel Strip */}
+        {/* Continuous Video Reels Marquee */}
         <div className="reel-strip-wrap reveal-item" style={{ '--delay': '260ms' }}>
           <div className="reel-strip-label">
             <span className="reel-pulse-dot" aria-hidden="true" />
-            <span>Motion Reels Showcase · Hover to pause, click any card above to watch</span>
+            <span>Motion Reels Showcase · Hover to pause, click any video to watch</span>
           </div>
           <div className="poster-stage poster-marquee">
             <div className="poster-track">
@@ -160,29 +148,29 @@ export default function WorksSection() {
                   className="poster-group"
                   aria-hidden={copy === 1 ? true : undefined}
                 >
-                  {PROFILE.selectedWorks
-                    .filter((item) => item.videoSrc)
-                    .map((item) => (
-                      <button
-                        key={`${copy}-${item.id}`}
-                        type="button"
-                        className="poster-card-btn"
-                        onClick={() => setSelectedWork(item)}
-                        tabIndex={copy === 1 ? -1 : 0}
-                        aria-label={`Watch ${item.title}`}
-                      >
-                        <video
-                          className="poster-card"
-                          src={item.videoSrc}
-                          autoPlay
-                          muted
-                          loop
-                          playsInline
-                          preload="metadata"
-                        />
-                        <span className="poster-card-caption">{item.title}</span>
-                      </button>
-                    ))}
+                  {PROFILE.motionReels.map((reel) => (
+                    <button
+                      key={`${copy}-${reel.id}`}
+                      type="button"
+                      className="poster-card-btn poster-card-btn--reel"
+                      onClick={() => setSelectedWork(reel)}
+                      tabIndex={copy === 1 ? -1 : 0}
+                      aria-label={`Watch ${reel.title}`}
+                    >
+                      <video
+                        className="poster-card poster-card--reel"
+                        src={reel.videoSrc}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                      />
+                      <span className="poster-card-caption">
+                        ▶ {reel.title}
+                      </span>
+                    </button>
+                  ))}
                 </div>
               ))}
             </div>
@@ -190,7 +178,7 @@ export default function WorksSection() {
         </div>
       </div>
 
-      {/* Lightbox Modal for Selected Work */}
+      {/* Lightbox Modal for Selected Picture or Video Reel */}
       {selectedWork && (
         <div
           className="modal-backdrop"
@@ -229,6 +217,16 @@ export default function WorksSection() {
                     playsInline
                     className="work-modal-video"
                   />
+                ) : selectedWork.imageSrc ? (
+                  <div
+                    className={`work-modal-img-frame ${selectedWork.isCutoutPortrait ? 'work-modal-img-frame--portrait' : ''}`}
+                  >
+                    <img
+                      src={selectedWork.imageSrc}
+                      alt={selectedWork.imageAlt || selectedWork.title}
+                      className="work-modal-img"
+                    />
+                  </div>
                 ) : (
                   <div className="work-calendar-mock work-calendar-mock--lg">
                     <div className="work-cal-head">

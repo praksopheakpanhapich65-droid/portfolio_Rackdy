@@ -25,11 +25,7 @@ export const PROFILE = {
       label: 'Months of experience',
       icon: 'briefcase',
     },
-    {
-      value: '98K',
-      label: 'Highest video views',
-      icon: 'eye',
-    },
+    
     {
       value: '02',
       label: 'Social platforms',
@@ -53,7 +49,8 @@ export const PROFILE = {
       subtitle: 'UX/UI, Design, AI, Tips, etc.',
       category: 'Video',
       badge: '98K',
-      videoSrc: '/images/video1.mp4',
+      imageSrc: '/images/image-d-4.jpg',
+      imageAlt: 'Digital marketing analytics and brand growth visual showcase',
       accent: 'cobalt',
       summary:
         'Short-form educational reels crafted with strong 3-second Khmer hooks, clear visual pacing, and actionable takeaways for students and aspiring designers.',
@@ -65,19 +62,22 @@ export const PROFILE = {
       subtitle: 'Course & Class Announcement',
       category: 'Campaign',
       badge: 'Promo',
-      videoSrc: '/images/video2.mp4',
+      imageSrc: '/images/image-d-3.jpg',
+      imageAlt: 'Digital marketing strategy and creative campaign visual',
       accent: 'blue-card',
       summary:
         'End-to-end course launch assets pairing high-contrast announcement visuals with short-form teaser reels across TikTok and Facebook.',
-      deliverables: ['Campaign Plan', 'Launch Reel', 'CTA Copywriting'],
+      deliverables: ['Campaign Plan', 'Launch Visuals', 'CTA Copywriting'],
     },
     {
       id: 'entertainment-skit',
       title: 'Entertainment Content',
       subtitle: 'Workplace & Relatable Skits',
       category: 'Video',
-      badge: 'Reel',
-      videoSrc: '/images/video3.mp4',
+      badge: 'Creative',
+      imageSrc: '/images/hero-selfie.png',
+      imageAlt: 'Sy Rackdy creating social media smartphone content',
+      isCutoutPortrait: true,
       accent: 'warm',
       summary:
         'Relatable workplace and student-life skits scripted and coordinated with teammates to drive organic shares and community engagement.',
@@ -89,7 +89,8 @@ export const PROFILE = {
       subtitle: 'Social Media Poster & Announcement',
       category: 'Design',
       badge: 'Design',
-      videoSrc: '/images/video4.mp4',
+      imageSrc: '/images/image-d-2.jpg',
+      imageAlt: 'Professional graphic design poster artwork',
       accent: 'yellow',
       summary:
         'Clean, scroll-stopping social posters and announcement layouts created in Canva and Adobe Photoshop for consistent brand identity.',
@@ -113,11 +114,65 @@ export const PROFILE = {
       subtitle: 'Cut · Motion · Subtitle · Sound',
       category: 'Video',
       badge: 'Edit',
-      videoSrc: '/images/video5.mp4',
+      imageSrc: '/images/image-d-1.jpg',
+      imageAlt: 'Content creator desk setup with DSLR camera, microphone, and laptop editing timeline',
       accent: 'dark',
       summary:
         'Dynamic vertical video editing combining rhythmic cuts, animated Khmer/English subtitles, b-roll overlays, and SFX timing.',
       deliverables: ['CapCut', 'Clipchamp', 'DaVinci (Basic)'],
+    },
+  ],
+
+  motionReels: [
+    {
+      id: 'reel-1',
+      title: 'Educational Reel',
+      subtitle: 'UX/UI & Branding Tips · 98K Views',
+      category: 'Video Reel',
+      videoSrc: '/images/video1.mp4',
+      summary:
+        'Short-form educational reel crafted with a strong opening hook, clear visual contrast, and crisp subtitle pacing for TikTok and Facebook.',
+      deliverables: ['Khmer Script', 'On-Camera Host', 'CapCut Edit'],
+    },
+    {
+      id: 'reel-2',
+      title: 'Course Announcement',
+      subtitle: 'Future.bit Academy Promo',
+      category: 'Video Reel',
+      videoSrc: '/images/video2.mp4',
+      summary:
+        'Promotional announcement reel highlighting course benefits and clear calls to action for prospective students.',
+      deliverables: ['Campaign Hook', 'Motion Captions', 'CTA Copy'],
+    },
+    {
+      id: 'reel-3',
+      title: 'Workplace Skit',
+      subtitle: 'Relatable Entertainment Content',
+      category: 'Video Reel',
+      videoSrc: '/images/video3.mp4',
+      summary:
+        'Lighthearted team skit designed to boost organic shares, relatability, and brand personality on social media.',
+      deliverables: ['Storyboarding', 'Team Shoot', 'Sound Timing'],
+    },
+    {
+      id: 'reel-4',
+      title: 'Design Tips & Q&A',
+      subtitle: 'Student & Creator Insights',
+      category: 'Video Reel',
+      videoSrc: '/images/video4.mp4',
+      summary:
+        'Community Q&A and practical design tips presented with clean framing and fast-paced visual cutaways.',
+      deliverables: ['Q&A Script', 'Vertical Framing', 'Visual Callouts'],
+    },
+    {
+      id: 'reel-5',
+      title: 'IT & Career Reel',
+      subtitle: 'Cut · Motion · Subtitle · Sound',
+      category: 'Video Reel',
+      videoSrc: '/images/video5.mp4',
+      summary:
+        'Dynamic vertical edit combining rhythmic cuts, animated subtitles, and engaging storytelling for social feeds.',
+      deliverables: ['CapCut', 'Subtitle Motion', 'Audio Mixing'],
     },
   ],
 
@@ -198,16 +253,18 @@ export const PROFILE = {
 
   workflowCards: [
     {
-      title: 'On-Camera Filming',
-      subtitle: 'Studio lighting, framing & confident delivery',
+      title: 'Studio & Creator Setup',
+      subtitle: 'DSLR camera, wireless mic, lighting & smartphone rig',
       tag: 'Production',
-      videoSrc: '/images/video1.mp4',
+      imageSrc: '/images/image-d-1.jpg',
+      imageAlt: 'Content creator desk with DSLR camera, wireless microphone, and editing laptop',
     },
     {
-      title: 'Timeline & Motion Edit',
-      subtitle: 'Cut, keyframe motion, captions & SFX',
-      tag: 'Post-Production',
-      videoSrc: '/images/video4.mp4',
+      title: 'Visual Design & Strategy',
+      subtitle: 'Brand graphics, campaign messaging & audience growth',
+      tag: 'Creative & Growth',
+      imageSrc: '/images/image-d-2.jpg',
+      imageAlt: 'Graphic design studio showcase poster',
     },
     {
       title: 'Content Plan Checklist',
