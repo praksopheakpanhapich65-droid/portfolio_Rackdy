@@ -74,7 +74,7 @@ export default function Tilt3DCard({
       onKeyDown={onKeyDown}
       aria-label={ariaLabel}
     >
-      {children}
+      {/* {children} */}
       {glare && <span ref={glareRef} className="tilt-3d-glare" aria-hidden="true" />}
     </div>
   );
