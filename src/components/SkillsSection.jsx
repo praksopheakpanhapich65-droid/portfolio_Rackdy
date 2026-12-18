@@ -100,12 +100,8 @@ export default function SkillsSection() {
               </div>
 
               <ul className="skill-tag-list">
-                {group.items.map((skill, tagIdx) => (
-                  <li
-                    key={skill}
-                    className="skill-tag"
-                    style={{ '--tag-delay': `${130 + rowIdx * 75 + tagIdx * 45}ms` }}
-                  >
+                {group.items.map(skill => (
+                  <li key={skill} className="skill-tag">
                     {skill}
                   </li>
                 ))}
@@ -122,7 +118,7 @@ export default function SkillsSection() {
               className="reveal-item"
               style={{ '--delay': `${240 + idx * 80}ms` }}
             >
-              {/* <Tilt3DCard
+              <Tilt3DCard
                 className={`workflow-card ${card.isChecklist ? 'workflow-card--checklist' : ''}`}
                 maxTilt={7}
                 liftPx={6}
@@ -153,7 +149,7 @@ export default function SkillsSection() {
                   <h4 className="workflow-title">{card.title}</h4>
                   <p className="workflow-sub">{card.subtitle}</p>
                 </div>
-              </Tilt3DCard> */}
+              </Tilt3DCard>
             </div>
           ))}
         </div>

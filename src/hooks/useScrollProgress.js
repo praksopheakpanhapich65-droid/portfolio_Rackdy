@@ -1,73 +1,54 @@
 import { useEffect, useState } from 'react';
 
-const SECTION_IDS = ['top', 'about', 'work', 'experience', 'skills', 'achievements', 'contact'];
-
-/**
- * Tracks normalized document scroll progress (0..1) and active section ID
- * for scroll-driven 3D animations and navigation active pill highlighting.
- */
 export function useScrollProgress() {
-  const [scrollState, setScrollState] = useState({
-    progress: 0,
-    activeSection: 'about',
-    scrolled: false,
-  });
+  const [navigation, setNavigation] = useState({ activeSection: 'top', scrolled: false });
 
   useEffect(() => {
-    let rafId = 0;
+    const bar = document.querySelector('.scroll-progress-bar');
+    const sections = document.querySelectorAll('main > section[id], footer[id]');
+    let frame = 0;
+    let lastSection;
+    let lastScrolled;
 
     const update = () => {
-      rafId = 0;
-      const scrollY = window.scrollY || window.pageYOffset || 0;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
-
-      document.documentElement.style.setProperty('--scroll-p', progress.toFixed(4));
-
-      let currentSection = 'about';
-      const offsetMarker = scrollY + window.innerHeight * 0.34;
-      for (const id of SECTION_IDS) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= offsetMarker) {
-          currentSection = id;
-        }
+      frame = 0;
+      const height = window.innerHeight;
+      const range = document.documentElement.scrollHeight - height;
+      const y = Math.max(0, window.scrollY);
+      const progress = range > 0 ? Math.min(1, y / range) : 0;
+      let activeSection = 'top';
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top > height * 0.34 && progress < 1) break;
+        activeSection = section.id;
       }
 
-      setScrollState((prev) => {
-        const nextScrolled = scrollY > 24;
-        if (
-          Math.abs(prev.progress - progress) < 0.002 &&
-          prev.activeSection === currentSection &&
-          prev.scrolled === nextScrolled
-        ) {
-          return prev;
-        }
-        return {
-          progress,
-          activeSection: currentSection === 'top' ? 'about' : currentSection,
-          scrolled: nextScrolled,
-        };
-      });
-    };
-
-    const onScroll = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(update);
+      // The bar follows every frame. React updates only when the menu changes.
+      bar?.style.setProperty('--scroll-p', progress.toFixed(4));
+      const scrolled = y > 24;
+      if (lastSection !== activeSection || lastScrolled !== scrolled) {
+        lastSection = activeSection;
+        lastScrolled = scrolled;
+        setNavigation({ activeSection, scrolled });
       }
     };
 
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    // Filtering projects can change the page length without firing a scroll event.
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(schedule);
+    observer?.observe(document.body);
     update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-      }
+      observer?.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(frame);
     };
   }, []);
 
-  return scrollState;
+  return navigation;
 }

@@ -1,55 +1,32 @@
 import React from 'react';
 import { PROFILE } from '../data/profile';
+import { useScrollProgress } from '../hooks/useScrollProgress';
 
-export default function Navbar({ activeSection, progress, scrolled, onOpenContact }) {
+export default function Navbar({ onOpenCv }) {
+  const { activeSection, scrolled } = useScrollProgress();
+
   return (
-    <header className={`site-header anim-header ${scrolled ? 'is-scrolled' : ''}`}>
-      <div
-        className="scroll-progress-bar"
-        style={{ transform: `scaleX(${progress})` }}
-        aria-hidden="true"
-      />
+    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+      <div className="scroll-progress-bar" aria-hidden="true" />
       <div className="container header-inner">
-        <a
-          href="#top"
-          className="brand-mark anim-nav-item"
-          style={{ '--delay': '0ms' }}
-          aria-label="Sy Rackdy home"
-        >
-          SR
-        </a>
-
-        <nav className="site-nav" aria-label="Primary navigation">
+        <a href="#top" className="brand-mark" aria-label="Sy Rackdy home">SR<span>.</span></a>
+        <nav aria-label="Primary navigation">
           <ul className="nav-list">
-            {PROFILE.navLinks.map((item, idx) => {
-              const isActive = activeSection === item.id;
-              return (
-                <li
-                  key={item.href}
-                  className="anim-nav-item"
-                  style={{ '--delay': `${70 + idx * 55}ms` }}
-                >
-                  <a
-                    href={item.href}
-                    className={`nav-link ${isActive ? 'is-active' : ''}`}
-                    aria-current={isActive ? 'location' : undefined}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              );
-            })}
+            {PROFILE.navLinks.map(({ id, label, href }) => (
+              <li key={id}>
+                <a href={href} className="nav-link" aria-current={activeSection === id ? 'location' : undefined}>
+                  {label}
+                </a>
+              </li>
+            ))}
           </ul>
-          <button
-            type="button"
-            onClick={onOpenContact}
-            className="btn-contact anim-nav-item"
-            style={{ '--delay': '260ms' }}
-            aria-label={`Contact ${PROFILE.fullName}`}
-          >
-            Contact
-          </button>
         </nav>
+        <div className="nav-actions">
+          <button type="button" className="nav-link" onClick={onOpenCv}>View CV</button>
+          <a className="btn-contact" href="#contact">
+            Let’s work together <span className="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
     </header>
   );

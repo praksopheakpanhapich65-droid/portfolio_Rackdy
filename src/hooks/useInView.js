@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
  * Observe element intersection once to trigger smooth scroll-reveal animations.
  * Immediately marks visible if reduced motion is preferred or IntersectionObserver is unavailable.
  */
-export function useInView(options = { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }) {
+export function useInView(options = { threshold: 0, rootMargin: '0px 0px 72px 0px' }) {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(() => {
     if (typeof window === 'undefined') return true;
