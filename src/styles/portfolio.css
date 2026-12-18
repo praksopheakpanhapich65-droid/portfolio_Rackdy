@@ -2353,3 +2353,47 @@ textarea:focus-visible {
     overflow-x: auto;
   }
 }
+
+/* Project previews and click-to-play reels */
+.work-preview {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  width: min(860px, 94vw);
+  max-width: none;
+  border-radius: 22px;
+  color: inherit;
+}
+.work-preview::backdrop {
+  background: rgb(17 17 17 / 65%);
+  backdrop-filter: blur(6px);
+}
+html:has(.work-preview[open]) { overflow: hidden; }
+.reel-gallery {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+.reel-gallery button { width: 100%; min-width: 0; }
+.work-card-top { flex-wrap: wrap; }
+.work-card:focus-visible, .reel-gallery button:focus-visible {
+  outline: 3px solid var(--accent-cobalt);
+  outline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .reel-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-calendar-mock--lg .work-cal-row { grid-template-columns: auto 1fr; }
+  .work-calendar-mock--lg .cal-topic { grid-column: 1 / -1; }
+  .filter-pill { padding-inline: .7rem; }
+}
+@media (max-width: 560px) {
+  .header-inner { position: relative; min-height: 94px; padding-bottom: 40px; }
+  .nav-list {
+    position: absolute;
+    inset: auto 0 4px;
+    justify-content: space-between;
+  }
+  .nav-link { padding: .5rem .25rem; font-size: .8rem; }
+  html { scroll-padding-top: 96px; }
+}
+.planning-split > *, .calendar-table-card { min-width: 0; }

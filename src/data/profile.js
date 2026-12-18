@@ -4,7 +4,7 @@ export const PROFILE = {
   lastName: 'RACKDY.',
   fullName: 'Sy Rackdy',
   role: 'Content Creator & Digital Marketer',
-  tagline: 'Turning creative ideas into content that connects, engages and inspires.',
+  tagline: 'I script, film and edit Khmer-language videos for TikTok and Facebook in Phnom Penh.',
   location: 'Phnom Penh, Cambodia',
   email: 'syrackdy@gmail.com',
   phone: '+855 95 626 280',
