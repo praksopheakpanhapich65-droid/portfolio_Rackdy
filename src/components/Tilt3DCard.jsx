@@ -1,9 +1,68 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 
-/**
- * Hardware-accelerated 3D tilt wrapper for interactive cards and media frames.
- * Tracks cursor offset relative to card center for smooth perspective tilt + specular glare.
- */
+const MOTION_QUERY = '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
+
+// The portrait listens across the hero. Cards use the same node for input and tilt.
+export function usePointerTilt(surfaceRef, targetRef, { maxTilt, liftPx = 0, glareRef }) {
+  useEffect(() => {
+    const surface = surfaceRef.current;
+    const target = targetRef.current;
+    const glare = glareRef?.current;
+    const projection = surface === target ? 'perspective(1100px)' : '';
+    const motion = window.matchMedia(MOTION_QUERY);
+    let frame = 0;
+    let clientX;
+    let clientY;
+
+    const draw = () => {
+      frame = 0;
+      const bounds = surface.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      const x = Math.max(-1, Math.min(1, 2 * (clientX - bounds.left) / bounds.width - 1));
+      const y = Math.max(-1, Math.min(1, 2 * (clientY - bounds.top) / bounds.height - 1));
+      target.style.transform = `${projection} rotateX(${-y * maxTilt}deg) rotateY(${x * maxTilt}deg) translateY(${-liftPx}px)`;
+      if (glare) {
+        glare.style.opacity = '1';
+        glare.style.background = `radial-gradient(circle at ${50 + x * 50}% ${50 + y * 50}%, rgb(255 255 255 / 28%), transparent 70%)`;
+      }
+    };
+
+    const move = (event) => {
+      if (event.pointerType === 'touch') return;
+      clientX = event.clientX;
+      clientY = event.clientY;
+      if (!frame) frame = requestAnimationFrame(draw);
+    };
+
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      target.style.transform = '';
+      if (glare) glare.style.opacity = '0';
+    };
+
+    const detach = () => {
+      surface.removeEventListener('pointermove', move);
+      surface.removeEventListener('pointerleave', reset);
+      surface.removeEventListener('pointercancel', reset);
+      reset();
+    };
+
+    const sync = () => {
+      if (!motion.matches) return detach();
+      surface.addEventListener('pointermove', move);
+      surface.addEventListener('pointerleave', reset);
+      surface.addEventListener('pointercancel', reset);
+    };
+    sync();
+    motion.addEventListener('change', sync);
+    return () => {
+      motion.removeEventListener('change', sync);
+      detach();
+    };
+  }, [surfaceRef, targetRef, maxTilt, liftPx, glareRef]);
+}
+
 export default function Tilt3DCard({
   children,
   className = '',
@@ -19,55 +78,17 @@ export default function Tilt3DCard({
 }) {
   const cardRef = useRef(null);
   const glareRef = useRef(null);
-  const [canTilt, setCanTilt] = useState(false);
-
-  useEffect(() => {
-    const hoverQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => setCanTilt(hoverQuery.matches && !reducedQuery.matches);
-    sync();
-    hoverQuery.addEventListener('change', sync);
-    reducedQuery.addEventListener('change', sync);
-    return () => {
-      hoverQuery.removeEventListener('change', sync);
-      reducedQuery.removeEventListener('change', sync);
-    };
-  }, []);
-
-  const handlePointerMove = (e) => {
-    if (!canTilt || !cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    const nx = (px - 0.5) * 2;
-    const ny = (py - 0.5) * 2;
-
-    const rotateY = (nx * maxTilt).toFixed(2);
-    const rotateX = (-ny * maxTilt).toFixed(2);
-
-    cardRef.current.style.transform = `perspective(950px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translate3d(0, -${liftPx}px, 12px)`;
-
-    if (glare && glareRef.current) {
-      glareRef.current.style.opacity = '1';
-      glareRef.current.style.background = `radial-gradient(circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 45%, transparent 72%)`;
-    }
-  };
-
-  const handlePointerLeave = () => {
-    if (!cardRef.current) return;
-    cardRef.current.style.transform = '';
-    if (glare && glareRef.current) {
-      glareRef.current.style.opacity = '0';
-    }
-  };
+  usePointerTilt(cardRef, cardRef, {
+    maxTilt: Math.min(maxTilt, 4),
+    liftPx: Math.min(liftPx, 4),
+    glareRef: glare ? glareRef : null,
+  });
 
   return (
     <div
       ref={cardRef}
       className={`tilt-3d-card ${className}`.trim()}
       style={style}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
       onClick={onClick}
       role={role}
       tabIndex={tabIndex}

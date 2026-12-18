@@ -1,25 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { PROFILE } from '../data/profile';
 import { useInView } from '../hooks/useInView';
 import Tilt3DCard from './Tilt3DCard';
 
-export default function WorksSection() {
+export default function WorksSection({ onPreview }) {
   const [sectionRef, isVisible] = useInView();
   const [activeFilter, setActiveFilter] = useState('All');
-  const [selectedWork, setSelectedWork] = useState(null);
 
   const filteredWorks =
     activeFilter === 'All'
       ? PROFILE.selectedWorks
       : PROFILE.selectedWorks.filter((w) => w.category === activeFilter);
-
-  const preview = useRef(null);
-  useEffect(() => {
-    if (!selectedWork) return;
-    const dialog = preview.current;
-    dialog.showModal();
-    return () => dialog.close();
-  }, [selectedWork]);
 
   return (
     <section
@@ -61,26 +52,26 @@ export default function WorksSection() {
           </div>
         </div>
 
-        {/* 6-Card 3D Interactive Picture Grid */}
+        <span role="status" className="sr-only">{filteredWorks.length} {filteredWorks.length === 1 ? 'project' : 'projects'}</span>
         <div className="works-grid">
           {filteredWorks.map((work, idx) => (
             <div
               key={work.id}
               className="reveal-item"
-              style={{ '--delay': `${75 + idx * 75}ms` }}
+              style={{ '--delay': `${idx * 35}ms` }}
             >
               <Tilt3DCard
-                className={`work-card work-card--${work.accent}`}
+                className="work-card"
                 maxTilt={8}
                 liftPx={8}
                 role="button"
                 tabIndex={0}
                 aria-label={`Open details for ${work.title}`}
-                onClick={() => setSelectedWork(work)}
+                onClick={() => onPreview(work)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    setSelectedWork(work);
+                    onPreview(work);
                   }
                 }}
               >
@@ -112,9 +103,7 @@ export default function WorksSection() {
                     />
                   )}
 
-                  <span className="work-badge-pill">
-                    {work.badge === '98K' ? '★ 98K Views' : work.badge}
-                  </span>
+                  {work.views && <span className="work-badge-pill">{work.views} views</span>}
                   <span className="work-open-hint" aria-hidden="true">
                     Preview ↗
                   </span>
@@ -140,109 +129,17 @@ export default function WorksSection() {
                 key={reel.id}
                 type="button"
                 className="poster-card-btn"
-                onClick={() => setSelectedWork(reel)}
+                onClick={() => onPreview(reel)}
                 aria-label={`Watch ${reel.title}`}
               >
-                <video
-                  className="poster-card poster-card--reel"
-                  src={reel.videoSrc + '#t=0.1'}
-                  muted
-                  playsInline
-                  preload="metadata"
-                  aria-hidden="true"
-                />
-                <span className="poster-card-caption">▶ {reel.title}</span>
+                <img src={reel.poster} className="poster-card" width="432" height="768" alt="" loading="lazy" />
+                <span className="reel-play" aria-hidden="true">▶</span>
+                <span className="poster-card-caption">{reel.title}</span>
               </button>
             ))}
           </div>
         </div>
       </div>
-
-      {/* Lightbox Modal for Selected Picture or Video Reel */}
-      {selectedWork && (
-        <dialog
-          ref={preview}
-          className="work-preview"
-          onCancel={() => setSelectedWork(null)}
-          aria-labelledby="work-modal-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedWork(null);
-          }}
-        >
-          <div className="modal-panel modal-panel--work">
-            <div className="modal-header">
-              <div>
-                <span className="work-category-chip">{selectedWork.category}</span>
-                <h3 id="work-modal-title" className="modal-title">
-                  {selectedWork.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                className="modal-close-btn"
-                onClick={() => setSelectedWork(null)}
-                aria-label="Close preview"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="work-modal-content">
-              <div className="work-modal-media">
-                {selectedWork.videoSrc ? (
-                  <video
-                    src={selectedWork.videoSrc}
-                    controls
-                    autoPlay
-                    playsInline
-                    className="work-modal-video"
-                  />
-                ) : selectedWork.imageSrc ? (
-                  <div
-                    className={`work-modal-img-frame ${selectedWork.isCutoutPortrait ? 'work-modal-img-frame--portrait' : ''}`}
-                  >
-                    <img
-                      src={selectedWork.imageSrc}
-                      alt={selectedWork.imageAlt || selectedWork.title}
-                      className="work-modal-img"
-                    />
-                  </div>
-                ) : (
-                  <div className="work-calendar-mock work-calendar-mock--lg">
-                    <div className="work-cal-head">
-                      <span className="cal-dot green" />
-                      <span>Future.bit Academy — Weekly Content Calendar</span>
-                    </div>
-                    <div className="work-cal-rows">
-                      {PROFILE.contentCalendar.map((row) => (
-                        <div key={row.day} className="work-cal-row">
-                          <span className="cal-day">{row.day}</span>
-                          <span className="cal-type">{row.type}</span>
-                          <span className="cal-topic">{row.topic}</span>
-                          <span className="cal-format">{row.format}</span>
-                          <span className="cal-status">✓ {row.status}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="work-modal-details">
-                <p className="work-modal-sub">{selectedWork.subtitle}</p>
-                <p className="work-modal-summary">{selectedWork.summary}</p>
-                <div className="work-modal-tags">
-                  {selectedWork.deliverables.map((d) => (
-                    <span key={d} className="skill-tag">
-                      {d}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </dialog>
-      )}
     </section>
   );
 }

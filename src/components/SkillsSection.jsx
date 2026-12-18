@@ -100,12 +100,8 @@ export default function SkillsSection() {
               </div>
 
               <ul className="skill-tag-list">
-                {group.items.map((skill, tagIdx) => (
-                  <li
-                    key={skill}
-                    className="skill-tag"
-                    style={{ '--tag-delay': `${130 + rowIdx * 75 + tagIdx * 45}ms` }}
-                  >
+                {group.items.map(skill => (
+                  <li key={skill} className="skill-tag">
                     {skill}
                   </li>
                 ))}
