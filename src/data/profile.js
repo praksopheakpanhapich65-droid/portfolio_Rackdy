@@ -85,7 +85,7 @@ export const PROFILE = {
       accent: 'warm',
       summary:
         'Relatable workplace and student-life skits scripted and coordinated with teammates to drive organic shares and community engagement.',
-      deliverables: ['Storyboarding', 'Shoot Coordination', 'Sound & Pacing'],
+      deliverables: ['Concept Scripting', 'Shoot Coordination', 'Sound & Pacing'],
     },
     {
       id: 'graphic-design',
@@ -156,7 +156,7 @@ export const PROFILE = {
       videoSrc: '/images/video3.mp4',
       summary:
         'Lighthearted team skit designed to boost organic shares, relatability, and brand personality on social media.',
-      deliverables: ['Storyboarding', 'Team Shoot', 'Sound Timing'],
+      deliverables: ['Concept Scripting', 'Team Shoot', 'Sound Timing'],
     },
     {
       id: 'reel-4',
@@ -191,7 +191,7 @@ export const PROFILE = {
         'Developed weekly and monthly social media content plans across educational, branding, Q&A, and promotional pillars.',
         'Researched content trends and generated creative video concepts tailored for TikTok and Facebook.',
         'Wrote Khmer scripts and captions including opening hooks, key messages, and calls to action.',
-        'Created storyboards, shot plans, moodboards, and coordinated video production with the team.',
+        'Created shot plans, moodboards, and coordinated video production with the team.',
         'Presented on-camera and edited short-form vertical videos in CapCut.',
         'Designed promotional posters and social media graphics in Canva and Adobe Photoshop.',
         'Managed content scheduling, publishing, and production task tracking.',
@@ -226,7 +226,7 @@ export const PROFILE = {
     {
       category: 'Content Creation',
       icon: 'pen',
-      items: ['Scriptwriting', 'Storytelling', 'Storyboarding', 'On-camera'],
+      items: ['Scriptwriting', 'Storytelling', 'On-camera'],
     },
     {
       category: 'Digital Marketing',

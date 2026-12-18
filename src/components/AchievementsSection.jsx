@@ -120,11 +120,11 @@ export default function AchievementsSection() {
           ))} */}
         </div>
 
-        {/* Content Planning Example + Tilted 3D Storyboard Card */}
+        {/* Content Planning Example */}
         <div className="planning-showcase reveal-item" style={{ '--delay': '240ms' }}>
           <h3 className="planning-subheading">CONTENT PLANNING EXAMPLE</h3>
 
-          <div className="planning-split">
+          <div className="planning-single">
             <Tilt3DCard className="calendar-table-card" maxTilt={3.5} liftPx={4}>
               <div className="calendar-sheet-bar">
                 <span className="sheet-badge" aria-hidden="true">
@@ -157,30 +157,6 @@ export default function AchievementsSection() {
                     ))}
                   </tbody>
                 </table>
-              </div>
-            </Tilt3DCard>
-
-            <Tilt3DCard className="storyboard-3d-card" maxTilt={11} liftPx={10}>
-              <div className="storyboard-sheet">
-                <span className="storyboard-title">Storyboard</span>
-                <div className="storyboard-frames">
-                  <div className="sb-frame">
-                    <span className="sb-frame-num">01 Hook</span>
-                    <div className="sb-sketch sb-sketch--talk" />
-                  </div>
-                  <div className="sb-frame">
-                    <span className="sb-frame-num">02 Demo</span>
-                    <div className="sb-sketch sb-sketch--ui" />
-                  </div>
-                  <div className="sb-frame">
-                    <span className="sb-frame-num">03 Tip</span>
-                    <div className="sb-sketch sb-sketch--note" />
-                  </div>
-                  <div className="sb-frame">
-                    <span className="sb-frame-num">04 CTA</span>
-                    <div className="sb-sketch sb-sketch--cta" />
-                  </div>
-                </div>
               </div>
             </Tilt3DCard>
           </div>
